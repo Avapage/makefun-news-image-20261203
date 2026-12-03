@@ -13,8 +13,8 @@ Stories, all checked against reporting dated 3 December 2026:
   chess  Gukesh draws Game 7, Sindarov keeps a two-point lead (India Today)
 Footer: Xi welcomes Kim, India delimitation bills, UK smart-glasses ban,
 Trump $1.5tn defence budget, Supreme Court rifle-ban hearing, NASA fruit
-in space chambers, Man City 2-0 Leeds, Salesforce -10%, Leavitt stepping
-down, New Jersey gunman.
+in space chambers, Man City 2-0 Leeds, Salesforce -10%, White House press
+post empty a record 46+ days, New Jersey gunman.
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -292,7 +292,7 @@ def main():
     y2 += int(22 * S)
     for line in ["Blast heard just before 2 a.m. local time.",
                  "Smoke over a tower in Olaya.",
-                 "Cause unclear; no official word yet."]:
+                 "Cause unclear; coalition says it downed a missile."]:
         y2 = text_block(d, tx, y2, "·  " + line, SANS(17), INK, tw,
                         leading=int(17 * 1.3 * S))
         y2 += int(2 * S)
@@ -309,22 +309,22 @@ def main():
     end2 = story(d, M + col_w + 20 * S, y, col_w, "THE ATLANTIC ROUTE",
                  "224 FEARED DEAD AT SEA",
                  "A migrant boat from Senegal capsizes off Nouadhibou; "
-                 "171 of 395 aboard survive.", draw_sea, 96, head_px=23)
+                 "171 of 395 aboard survive, officials say.", draw_sea, 96, head_px=23)
     # ---- row 3: Epstein / chess ----
     y = max(end1, end2) + 12 * S
     rule(d, M, y, W - M, 1)
     y += int(10 * S)
     end3 = story(d, M, y, col_w, "UNITED STATES",
                  "EPSTEIN BILL HEADS TO TRUMP",
-                 "The Senate passes a bill to compel the release of more "
-                 "Epstein documents; the president must now sign it.",
-                 draw_capitol, 88, head_px=23)
+                 "The Senate passes a bill to compel release of more "
+                 "Epstein documents; now goes to the president to sign.",
+                 draw_capitol, 84, head_px=23)
     end4 = story(d, M + col_w + 20 * S, y, col_w, "WORLD CHESS",
                  "GUKESH STOPS THE SLIDE",
                  "Game 7 ends in a draw with Sindarov, who keeps a two-point "
-                 "lead in the title match.", draw_chess, 88, head_px=23)
+                 "lead in the title match.", draw_chess, 84, head_px=23)
     # ---- footer ----
-    y = max(end3, end4) + 12 * S
+    y = max(end3, end4) + 8 * S
     rule(d, M, y, W - M, 2)
     y += int(8 * S)
     d.text((M, y), "ALSO TODAY", font=SANS_B(14), fill=RED)
@@ -335,12 +335,12 @@ def main():
                    "a $1.5tn defence budget · NASA grows space fruit",
                    SANS(13), INK, W - 2 * M, leading=int(13 * 1.3 * S))
     y = text_block(d, M, y,
-                   "Supreme Court weighs rifle bans · Man City 2-0 Leeds · "
-                   "Salesforce -10% · Leavitt steps down · N.J. gunman kills "
-                   "two children and an officer",
+                   "Court weighs rifle bans · Man City 2-0 Leeds · "
+                   "Salesforce -10% · Press post empty 46+ days · "
+                   "N.J. gunman kills 3",
                    SANS(13), INK, W - 2 * M, leading=int(13 * 1.3 * S))
     y += int(4 * S)
-    d.text((M, y), "Sources: Reuters · BBC · IOM · The Hindu · AP",
+    d.text((M, y), "Sources: Reuters · BBC · The Hindu · AP",
            font=SANS(12), fill=GREY)
     d.text((W - M, y), "3 December 2026", font=SANS(12), fill=GREY, anchor="ra")
     out = img.resize((1024, 1024), Image.LANCZOS)

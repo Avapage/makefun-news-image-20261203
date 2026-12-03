@@ -19,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, "entry.png")
-EXPECTED_SHA256 = "e30b7e36176d154198531720e71634741f9c54278fd0ac8b6d00d87ce8ab9e65"
+EXPECTED_SHA256 = "ea7737071d157337e9d0e3679c33fa04e054fe34f083b8bd25529236909039e5"
 
 
 def sha256_of(path):
